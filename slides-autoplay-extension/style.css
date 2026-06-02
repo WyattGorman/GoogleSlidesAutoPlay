@@ -1,0 +1,37 @@
+.slides-autoplay-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999999;
+  background-color: #202124;
+  color: #fff;
+  border: 1px solid #5f6368;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.3);
+  transition: background-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slides-autoplay-button:hover {
+  background-color: #3c4043;
+  box-shadow: 0 1px 3px 1px rgba(0,0,0,0.4);
+}
+
+.slides-autoplay-button:active {
+  background-color: #5f6368;
+}
+
+.slides-autoplay-button.is-playing {
+  background-color: #1a73e8;
+  border-color: #1a73e8;
+}
+
+.slides-autoplay-button.is-playing:hover {
+  background-color: #1b66c9;
+}

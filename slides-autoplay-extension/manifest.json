@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Google Slides Auto-Player",
+  "version": "1.0",
+  "description": "Adds a button to Google Slides in present mode to automatically loop and advance slides every 15 seconds.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://docs.google.com/presentation/*/present*"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
