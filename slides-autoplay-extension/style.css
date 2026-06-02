@@ -1,37 +1,71 @@
-.slides-autoplay-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
+.slides-autoplay-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
   z-index: 99999999;
-  background-color: #202124;
+  pointer-events: none; /* Let clicks pass through to Google Slides controls */
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.slides-autoplay-container.is-hovered .slides-autoplay-button,
+.slides-autoplay-button.is-playing {
+  opacity: 1;
+  pointer-events: auto; /* Button itself becomes clickable when visible */
+}
+
+.slides-autoplay-button {
+  margin-left: 200px; /* Offset to be to the right of the standard menu */
+  margin-bottom: 24px;
+  background-color: rgba(32, 33, 36, 0.9);
   color: #fff;
-  border: 1px solid #5f6368;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 4px;
-  padding: 8px 16px;
+  padding: 8px 12px;
   font-family: 'Google Sans', Roboto, Arial, sans-serif;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.3);
-  transition: background-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3);
+  transition: opacity 0.2s ease-in-out, background-color 0.15s;
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  pointer-events: none; /* Initially unclickable until container is hovered */
 }
 
 .slides-autoplay-button:hover {
-  background-color: #3c4043;
-  box-shadow: 0 1px 3px 1px rgba(0,0,0,0.4);
+  background-color: rgba(60, 64, 67, 0.9);
 }
 
 .slides-autoplay-button:active {
-  background-color: #5f6368;
+  background-color: rgba(95, 99, 104, 0.9);
 }
 
 .slides-autoplay-button.is-playing {
-  background-color: #1a73e8;
-  border-color: #1a73e8;
+  background-color: rgba(26, 115, 232, 0.9);
+  border-color: rgba(26, 115, 232, 0.9);
 }
 
 .slides-autoplay-button.is-playing:hover {
-  background-color: #1b66c9;
+  background-color: rgba(27, 102, 201, 0.9);
+}
+
+/* Edit Mode Menu Item Styling */
+.slides-autoplay-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 32px 6px 12px;
+  cursor: pointer;
+  font-family: 'Google Sans', Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #202124;
+}
+
+.slides-autoplay-menu-item:hover {
+  background-color: #f1f3f4;
 }
