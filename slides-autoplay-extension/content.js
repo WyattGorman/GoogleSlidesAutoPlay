@@ -18,24 +18,54 @@
   }
 
   function handlePresentMode() {
-    if (document.getElementById('slides-autoplay-extension-container')) {
-      return;
+    // We need to wait for the native navbar to be rendered
+    const observer = new MutationObserver((mutations) => {
+      const navbar = document.querySelector('.punch-viewer-navbar');
+      if (navbar && !document.getElementById('slides-autoplay-extension-btn')) {
+        injectIntoNavbar(navbar);
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+    // Also observe documentElement in case body isn't ready
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+
+    // Check if it's already there
+    const navbar = document.querySelector('.punch-viewer-navbar');
+    if (navbar && !document.getElementById('slides-autoplay-extension-btn')) {
+      injectIntoNavbar(navbar);
     }
+  }
 
-    const container = document.createElement('div');
-    container.id = 'slides-autoplay-extension-container';
-    container.className = 'slides-autoplay-container';
-
-    const button = document.createElement('div');
-    button.id = 'slides-autoplay-extension-btn';
-    button.className = 'slides-autoplay-button';
-
+  function injectIntoNavbar(navbar) {
     const urlParams = new URLSearchParams(window.location.search);
     const isPlaying = urlParams.get('start') === 'true' && urlParams.get('loop') === 'true' && urlParams.get('delayms') === '15000';
 
+    const button = document.createElement('div');
+    button.id = 'slides-autoplay-extension-btn';
+    // Match Google's classes for styling and hover effects
+    button.className = 'punch-viewer-navbar-autoplay goog-inline-block goog-flat-button';
+    button.setAttribute('role', 'button');
+    button.setAttribute('title', isPlaying ? 'Stop Auto-play' : 'Auto-play (15s loop)');
+    button.style.userSelect = 'none';
+
+    // We'll use text since we don't have a specific icon SVG, but styled nicely
+    const iconContainer = document.createElement('div');
+    iconContainer.className = 'docs-icon goog-inline-block docs-icon-24';
+    iconContainer.style.display = 'flex';
+    iconContainer.style.alignItems = 'center';
+    iconContainer.style.justifyContent = 'center';
+    iconContainer.style.width = 'auto'; // allow text
+    iconContainer.style.padding = '0 8px';
+    iconContainer.style.fontSize = '12px';
+    iconContainer.style.fontWeight = '500';
+    iconContainer.style.color = isPlaying ? '#1a73e8' : '#e8eaed';
+
+    iconContainer.textContent = isPlaying ? 'Stop Auto-play' : 'Auto-play';
+
+    button.appendChild(iconContainer);
+
     if (isPlaying) {
-      button.textContent = 'Stop Auto-play';
-      button.classList.add('is-playing');
       button.onclick = () => {
         const newUrlParams = new URLSearchParams(window.location.search);
         newUrlParams.delete('start');
@@ -50,25 +80,16 @@
         window.location.search = newSearch;
       };
     } else {
-      button.textContent = 'Auto-play (15s loop)';
       button.onclick = () => {
         window.location.href = getAutoPlayUrl();
       };
     }
 
-    container.appendChild(button);
-    document.body.appendChild(container);
-
-    // Track mouse movement to show/hide the button without blocking native controls
-    document.addEventListener('mousemove', (e) => {
-      // Check if mouse is in the bottom left area (e.g., bottom 100px, left 400px)
-      const isBottomLeft = e.clientY > window.innerHeight - 100 && e.clientX < 400;
-      if (isBottomLeft) {
-        container.classList.add('is-hovered');
-      } else {
-        container.classList.remove('is-hovered');
-      }
-    });
+    // Append it to the navbar's inner div
+    const innerDiv = navbar.querySelector('div');
+    if (innerDiv) {
+      innerDiv.appendChild(button);
+    }
   }
 
   function handleEditMode() {
@@ -125,7 +146,6 @@
               menu.appendChild(menuItem);
             }
           });
-        }
       }
     });
 
